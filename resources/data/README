@@ -5,3 +5,15 @@ Data for ECM calculations and other kinetic metabolic models
 o The data describe kinetic parameters, and omics data for E coli, B subtilis, and S cerevisiae
 o Different sorts of data are stored in different subdirectories
 o All data are given in the SBtab table format (see www.sbtab.org)
+
+o Kinetic constants (data-kinetic), notes of 2026-11-21:
+  - kinetic_constants_brenda*.tsv (from Bar-Even et al. 2011, Biochemistry 50:4402): the kcat labels (substrate /
+    product catalytic rate constant) were swapped relative to the KEGG reactions and have been corrected.
+  - kinetic_constants_flamholz_2013_several_organisms_corrected_2026-11-21.tsv: glycolytic enzymes, several
+    organisms (Flamholz et al. 2013, PNAS 110:10039, Dataset S1), with reaction orientations stated in the KEGG
+    reaction IDs (["R01015","orientation-reversed"] for formulas written opposite to KEGG) and some corrections.
+    Use this file.
+  - kinetic_constants_flamholz_several_organisms.tsv: older SBtab version of the same table (without 28 rows of the
+    published version); its plain KEGG reaction IDs claim the KEGG orientation also for reactions written the other
+    way round (adh, pgk, pgm, pyk, tim), and it has errors (fba_b directions, ldh reaction ID). Kept only to
+    reproduce older results.

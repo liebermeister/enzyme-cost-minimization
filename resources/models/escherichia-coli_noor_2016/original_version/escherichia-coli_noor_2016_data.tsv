@@ -1,4 +1,5 @@
 !!SBtab TableID='Parameter' TableType='Quantity' Document='E. coli central carbon metabolism - unbalanced kinetic data' SBtabVersion='1.1' StandardConcentration='1mM'						
+% Note (2026-11-21): in this table, 91 of 248 rows refer to model reactions (column !Reaction) that are written opposite to their KEGG reaction, but have a plain KEGG ID in !Reaction:Identifiers:kegg.reaction (meaning: the orientation of the KEGG reaction, SBtab 1.1/1.2) instead of ["R01015","orientation-reversed"] (ACN_R01900, CSN_R00351, FUM_R01082, PGK_R01512, PGM_R01518, PYK_R00200, ...). The values refer to the model reactions. The file is kept unchanged as a legacy version.
 !QuantityType	!Reaction	!Compound	!Value	!Unit	!Reaction:Identifiers:kegg.reaction	!Compound:Identifiers:kegg.compound
 equilibrium constant	PTS_RPTSsy		57262184	dimensionless	RPTSsy	
 equilibrium constant	PGI_R02740		0.36350845	dimensionless	R02740	

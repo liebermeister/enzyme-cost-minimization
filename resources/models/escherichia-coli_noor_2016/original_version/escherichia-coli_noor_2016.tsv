@@ -1,5 +1,6 @@
 !!!SBtab Document='escherichia_coli_noor_2016' SBtabVersion='1.1'
 !!SBtab TableID='Reaction' TableType='Reaction' Document='E. coli central carbon metabolism - model and unbalanced kinetic data'						
+% Note (2026-11-21): this table has plain KEGG reaction IDs (meaning: the orientation of the KEGG reaction, SBtab 1.1/1.2) also for reactions written opposite to the KEGG reaction: 11 of 29 reactions (TIM_R01015, PGK_R01512, PGM_R01518, PYK_R00200, RPI_R01056, TXT_R01641, ...). Data matched to these reactions by KEGG IDs need a conversion (kcat+ <-> kcat-, Keq -> 1/Keq, dG -> -dG). The file is kept unchanged as a legacy version; correct annotations: ["R01015","orientation-reversed"] in a column !ReactionIdentifiers:kegg.reaction (sbtab-toolkit annotate --mode orientations).
 !ID	!ReactionFormula	!Identifiers:kegg.reaction	!IsReversible	!Gene	!NameForPlots	
 PTS_RPTSsy	D_Glucose + Phosphoenolpyruvate <=> Pyruvate + D_Glucose_6_phosphate	RPTSsy	True	PTS	pts	
 PGI_R02740	D_Glucose_6_phosphate <=> D_Fructose_6_phosphate	R02740	True	PGI	pgi	
@@ -76,6 +77,7 @@ Succinate	Succinate	C00042	False	Succinate
 Sedoheptulose_7_phosphate	Sedoheptulose 7-phosphate	C05382	False	Sedoheptulose 7-phosphate		
 						
 !!SBtab TableID='Parameter' TableType='Quantity' Document='E. coli central carbon metabolism - unbalanced kinetic data' StandardConcentration='1mM'						
+% Note (2026-11-21): in this table, 91 of 248 rows refer to model reactions (column !Reaction) that are written opposite to their KEGG reaction, but have a plain KEGG ID in !Reaction:Identifiers:kegg.reaction (meaning: the orientation of the KEGG reaction, SBtab 1.1/1.2) instead of ["R01015","orientation-reversed"] (ACN_R01900, CSN_R00351, FUM_R01082, PGK_R01512, PGM_R01518, PYK_R00200, ...). The values refer to the model reactions. The file is kept unchanged as a legacy version.
 !QuantityType	!Reaction	!Compound	!Value	!Unit	!Reaction:Identifiers:kegg.reaction	!Compound:Identifiers:kegg.compound
 equilibrium constant	PTS_RPTSsy		57262184	dimensionless	RPTSsy	
 equilibrium constant	PGI_R02740		0.36350845	dimensionless	R02740	
@@ -449,6 +451,7 @@ MDH_R00342	0.33416	0.140744
 PPC_R00345	0.40095304	0.50690003				
 						
 !!SBtab DocumentName='E. coli central carbon metabolism - unbalanced kinetic data' TableID='Flux' TableType='Quantity' Unit='mM/s'						
+% Note (2026-11-21): in this table, 11 of 29 rows refer to model reactions (column !Reaction) that are written opposite to their KEGG reaction, but have a plain KEGG ID in !Reaction:Identifiers:kegg.reaction (meaning: the orientation of the KEGG reaction, SBtab 1.1/1.2) instead of ["R01015","orientation-reversed"] (ACN_R01900, CSN_R00351, FUM_R01082, PGK_R01512, PGM_R01518, PYK_R00200, ...). The values refer to the model reactions. The file is kept unchanged as a legacy version.
 !QuantityType	!Reaction	!Reaction:Identifiers:kegg.reaction	!Value			
 rate of reaction	PTS_RPTSsy	RPTSsy	0.5691			
 rate of reaction	PGI_R02740	R02740	0.385			
@@ -525,6 +528,7 @@ concentration	Succinate	C00042	0.001	10
 concentration	Sedoheptulose_7_phosphate	C05382	0.001	10		
 						
 !!SBtab DocumentName='E. coli central carbon metabolism - unbalanced kinetic data' TableID='EnzymeCostWeight' TableType='Quantity' Unit='ArbitraryUnits'						
+% Note (2026-11-21): in this table, 11 of 29 rows refer to model reactions (column !Reaction) that are written opposite to their KEGG reaction, but have a plain KEGG ID in !Reaction:Identifiers:kegg.reaction (meaning: the orientation of the KEGG reaction, SBtab 1.1/1.2) instead of ["R01015","orientation-reversed"] (ACN_R01900, CSN_R00351, FUM_R01082, PGK_R01512, PGM_R01518, PYK_R00200, ...). The values refer to the model reactions. The file is kept unchanged as a legacy version.
 !QuantityType	!Reaction	!Reaction:Identifiers:kegg.reaction	!Value			
 enzyme cost weight	PTS_RPTSsy	RPTSsy	1.2491113			
 enzyme cost weight	PGI_R02740	R02740	1.2955694			
