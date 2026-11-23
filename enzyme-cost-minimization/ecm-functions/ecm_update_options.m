@@ -62,6 +62,9 @@ if length(ecm_options.fix_metabolites),
     ll = label_names(ecm_options.fix_metabolites(it),network.metabolites);
     if ll==0 && isfield(network,'metabolite_names'),
       ll = label_names(ecm_options.fix_metabolites(it),network.metabolite_names);
+      if ll > 0 && sum(strcmp(ecm_options.fix_metabolites{it}, network.metabolite_names)) > 1,
+        error('Metabolite name %s (to be fixed) is ambiguous (several compartments?); please use the metabolite ID', ecm_options.fix_metabolites{it});
+      end
     end
     if ll==0,
       error('Metabolite %s (to be fixed) not found in the network', ecm_options.fix_metabolites{it});
@@ -84,7 +87,10 @@ met_fix      = network.metabolite_names(ind_conc_fix);
 conc_fix     = ecm_options.conc_min(ind_conc_fix);
 if prod(size(met_fix))==0, met_fix={}; conc_fix=[]; end
 
-ind_met_fix = label_names(met_fix, network.metabolite_names);
+% indices of the fixed metabolites: taken directly from ind_conc_fix (before 2026-11-23 they were
+% looked up by name, which picked the wrong compartment when compounds in different compartments
+% share a name, e.g. Phosphate in pi_c, pi_p, pi_e)
+ind_met_fix = ind_conc_fix(:);
 
 if setdiff(find(network.external),ind_met_fix),
   display('  o Some external metabolites in network will not be treated as fixed');
