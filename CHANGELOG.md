@@ -4,6 +4,7 @@ Version numbers have the form MAJOR.MINOR.PATCH. MAJOR changes when existing cal
 
 ## 1.0.0 (not released yet)
 
+- `ecm_enzyme_cost_minimization` (2026-11-23): an empty `display(sprintf(''))` in the branch without a feasible polytope centre printed "1x0 empty char array" in newer Matlab versions; now a blank line
 - E. coli Noor 2016 (2026-11-22, later): TIM kcat values replaced by E. coli literature values (product kcat GAP -> DHAP 4500 -> 9000 1/s, Alvarez et al. 1998; substrate kcat DHAP -> GAP 150 1/s, Davidi et al. 2016; see `~/models/biological-data/kinetic-data/literature-values/`). File `escherichia-coli_noor_2016_2016_data.tsv` (model and data): one row per parameter (product kcat 1500 1/s, the geometric mean of 250 and 9000; two rows broke `sbtab_to_network`)
 - E. coli Noor 2016 data `escherichia-coli_noor_2016_2016_data.tsv` (2026-11-22): kcat values in the wrong slot corrected (old BRENDA label swap): product kcat of ICD, PDH, ZWF, PGD removed (forward values), TAL substrate kcat moved to the product kcat, TIM substrate kcat 4500 (GAP -> DHAP) moved to a second product kcat row; the files in `original_version/` (legacy) got a note only. The ECM model files derived from these data were not recomputed
 - `ecm_save_result_sbtab`: the model file contains the table of kinetic constants (`Parameter`) again (option `modular_rate_law_table` of mnt `network_to_sbtab`, whose default had changed to 0); this also affects the result files of model balancing (`balanced_model.tsv`), which lacked this table since the move of `network_to_sbtab` to mnt

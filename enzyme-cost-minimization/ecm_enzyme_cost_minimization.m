@@ -275,7 +275,7 @@ catch
   display(sprintf('*** Flux distribution is not thermodynamically realisable'));
   display(sprintf('*** Use "eba_feasible_lp" to check the thermo-feasibility of your flux distribution (for given bounds on driving forces)'));
   display(sprintf('*** Note that a flux distribution may also be infeasible because of the equilibrium constants and concentration bounds'));
-  display(sprintf(''));
+  fprintf('\n');   % (before: display(sprintf('')), which prints "1x0 empty char array" in newer Matlab versions)
   if ecm_options.fix_thermodynamics_by_adjusting_Keq,
     %% Enforce sufficiently large driving forces!
     Theta_ffwd_min(Theta_ffwd_min<1) = 1;

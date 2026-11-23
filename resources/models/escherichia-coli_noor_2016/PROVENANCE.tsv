@@ -1,0 +1,9 @@
+!!!SBtab Document='Provenance' SBtabVersion='1.1'
+!!SBtab TableID='Provenance' TableType='Provenance' TableName='Provenance of the files in this folder' Convention='sbtab-toolkit provenance'
+!File	!Kind	!MadeBy	!Inputs	!Source	!Date	!Comment
+escherichia-coli_noor_2016_ECM_Model.tsv; escherichia-coli_noor_2016_ECM_ValidationData.tsv	original			balanced model of the ECM study, Noor E, Flamholz A, Bar-Even A, Davidi D, Milo R, Liebermeister W (2016) PLoS Comput Biol 12:e1005167	2026-11-21	locale damage of 2020-07-29 repaired 2026-11-13; KEGG orientations stated in annotations 2026-11-21; see README
+escherichia-coli_noor_2016_2016_data.tsv	manual		original_version/escherichia-coli_noor_2016_data.tsv	unbalanced kinetic data of Noor E, Flamholz A, Bar-Even A, Davidi D, Milo R, Liebermeister W (2016) PLoS Comput Biol 12:e1005167	2026-11-22	model and data in one file: one row per parameter (TIM product kcat 1500 1/s = geometric mean of 250 and 9000 1/s; substrate kcat 150 1/s; E. coli values, ~/models/biological-data/kinetic-data/literature-values/README.md); kcat slot corrections 2026-11-21/22
+escherichia-coli_noor_2016_demo_ecm_options.json	manual					options of the ECM demo
+original_version/*	original			Noor E, Flamholz A, Bar-Even A, Davidi D, Milo R, Liebermeister W (2016) PLoS Comput Biol 12:e1005167		version of the article
+equilibrator-example/*	copy		https://gitlab.com/equilibrator/equilibrator-pathway	equilibrator-pathway repository (example model)		same network; equilibrium constants from eQuilibrator for 1 M (see README)
+README*	manual					documentation
