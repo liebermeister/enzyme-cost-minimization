@@ -67,6 +67,7 @@ flux_table = get_first_table(my_sbtab_model, {'FluxData', 'Flux'});
 if length(flux_table),
   v = sbtab_table_get_values_by_id(flux_table, reaction_id_columns, network.actions, 'Value');
   if any(isnan(v)), error('Flux table: fluxes missing for some reactions'); end
+  v = sbtab_table_unit_factor(flux_table, 'mM/s', 'flux table') * v; % in mM/s (before 2026-11-28: unit not read)
 else
   warnings = 'Flux table missing';
 end
